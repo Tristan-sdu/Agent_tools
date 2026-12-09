@@ -1,0 +1,4 @@
+{
+  "wechat_reader_bin": "wechat-reader",
+  "archive_dir": "/path/to/archive"
+}

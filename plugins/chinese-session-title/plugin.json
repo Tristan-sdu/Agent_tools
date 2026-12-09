@@ -1,0 +1,6 @@
+{
+  "name": "chinese-session-title",
+  "displayName": "中文会话命名",
+  "description": "Automatically rename new top-level Antigravity conversation sessions to concise Chinese titles via ConversationService.",
+  "version": "1.0.0"
+}

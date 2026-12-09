@@ -1,0 +1,6 @@
+{
+  "name": "codex-worker",
+  "displayName": "Codex 苦力协同",
+  "description": "Let Gemini act as the human-facing coordinator and dispatch coding, debugging, and review tasks to local OpenAI Codex CLI via codex exec.",
+  "version": "1.0.0"
+}
