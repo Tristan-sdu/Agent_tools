@@ -21,6 +21,7 @@
 | **Plugin** | [`codex-worker`](./plugins/codex-worker/README.md) | Gemini 当工头/产品经理，派发底层编码、排错与独立 Review 给 Codex CLI 并用人话汇报 | Python 3 + `@openai/codex`（需 `codex login`） |
 | **Plugin** | [`chinese-session-title`](./plugins/chinese-session-title/README.md) | 顶层新会话自动生成 6–15 字简体中文标题，跳过子 Agent 与已有中文标题 | Python 3（纯标准库，零依赖） |
 | **Skill** | [`read-xhs-wechat`](./skills/read-xhs-wechat/README.md) | 提取小红书笔记/短链与微信公众号文章正文与元数据 | 小红书：**内置零依赖**；公众号：可选 `wechat-reader` |
+| **Skill** | [`chrome-persistent-mcp`](./skills/chrome-persistent-mcp/README.md) | 持久化 Chrome DevTools MCP（`--browserUrl` / `--userDataDir`），消除弹窗、多 session 冲突与登录互踢 | Python 3（标准库）+ Chrome（Windows 用内置 PS 5.1） |
 
 ### `codex-worker` 协同模式
 
@@ -79,6 +80,7 @@ cd Agent_tools
 * **读取小红书笔记（开箱即用）**：直接把小红书链接或分享文案发给 Agent（底层调用内置的纯标准库脚本 `skills/read-xhs-wechat/scripts/xhs_reader.py`）。
 * **读取微信公众号文章（可选）**：按 [`skills/read-xhs-wechat/README.md`](./skills/read-xhs-wechat/README.md) 安装上游 `wechat-reader` 并配置本机 `local.json`。
 * **会话中文标题**：启用 `chinese-session-title` 后自动生效，可在 AGY 设置的 Plugins 列表随时开关。
+* **持久化 Chrome DevTools MCP**：按 [`skills/chrome-persistent-mcp/README.md`](./skills/chrome-persistent-mcp/README.md) 创建专用启动器并用 `--dry-run` 预览更新 `mcp_config.json`，实现日常浏览与 AI 共用登录态且零调试弹窗。
 
 ---
 
@@ -92,6 +94,7 @@ Agent_tools/
 │   ├── codex-worker/          # Codex 苦力协同插件
 │   └── chinese-session-title/ # 中文会话自动命名插件
 └── skills/
+    ├── chrome-persistent-mcp/ # 持久化 Chrome DevTools MCP 配置与排障技能
     └── read-xhs-wechat/       # 小红书（内置）+ 公众号（可选）读取技能
 ```
 
